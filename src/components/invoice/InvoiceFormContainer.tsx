@@ -34,6 +34,15 @@ export function InvoiceFormContainer({
 }: InvoiceFormContainerProps) {
   const templateOptions = [{ value: "default", label: "Default" }];
 
+  // Provide default values for additionalInfo if it doesn't exist
+  const additionalInfo = data.additionalInfo || {
+    invoiceTerms:
+      "• GST is calculated on the marginal value.\n• Device is sold with Brand Warranty (Please visit Brand Service Centre incase of any issues).\n• Warranty will be void in case of Liquid or Physical Damage.\n• We accept BuyBack costs.\n• Product taken out of our premises by the buyer in person or buyers representative shall not be taken back without any further internal issue assuming it has been physically checked by the said person in our office premises itself.",
+    bankDetails:
+      "• Bank: ICICI Bank\n• Account: 100805003848\n• IFSC: ICIC0001008\n• Branch: BANGALORE, KORAMANGALA",
+    additionalNotes: "",
+  };
+
   return (
     <div className="p-4 lg:p-6 overflow-y-auto">
       <div className="max-w-4xl mx-auto space-y-4 lg:space-y-6">
@@ -52,6 +61,20 @@ export function InvoiceFormContainer({
             />
           </div>
         </div>
+
+        {/* Company Details */}
+        <Accordion
+          title="Company Details"
+          isExpanded={expandedSections.companyDetails}
+          onToggle={() => onToggleSection("companyDetails")}
+        >
+          <CompanyDetailsForm
+            data={data.companyDetails}
+            onChange={(companyDetails) =>
+              onDataChange({ ...data, companyDetails })
+            }
+          />
+        </Accordion>
 
         {/* Client Details */}
         <Accordion
@@ -106,9 +129,9 @@ export function InvoiceFormContainer({
           onToggle={() => onToggleSection("additionalInfo")}
         >
           <AdditionalInfoForm
-            data={data.additionalInfo}
-            onChange={(additionalInfo) =>
-              onDataChange({ ...data, additionalInfo })
+            data={additionalInfo}
+            onChange={(newAdditionalInfo) =>
+              onDataChange({ ...data, additionalInfo: newAdditionalInfo })
             }
           />
         </Accordion>
