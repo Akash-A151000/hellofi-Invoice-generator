@@ -1,26 +1,78 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html,
+body {
+  background-color: #f0f0f0; /* Light gray */
+  min-height: 100vh;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (min-width: 1280px) {
+  .wrapper {
+    max-width: 90rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Add this to your global CSS file or in a <style> tag in your component */
+
+/* Override any oklch colors with standard hex/rgb equivalents */
+.invoice-preview-container,
+.invoice-preview-container * {
+  /* Force standard colors for PDF generation */
+  --tw-text-opacity: 1 !important;
+  --tw-bg-opacity: 1 !important;
+  --tw-border-opacity: 1 !important;
+}
+
+/* Specific color overrides for common Tailwind classes */
+.invoice-preview-container .text-black {
+  color: #000000 !important;
+}
+
+.invoice-preview-container .text-gray-900 {
+  color: #111827 !important;
+}
+
+.invoice-preview-container .text-gray-800 {
+  color: #1f2937 !important;
+}
+
+.invoice-preview-container .text-gray-700 {
+  color: #374151 !important;
+}
+
+.invoice-preview-container .text-blue-600 {
+  color: #2563eb !important;
+}
+
+.invoice-preview-container .bg-white {
+  background-color: #ffffff !important;
+}
+
+.invoice-preview-container .bg-gray-50 {
+  background-color: #f9fafb !important;
+}
+
+.invoice-preview-container .border-black {
+  border-color: #000000 !important;
+}
+
+.invoice-preview-container .border-gray-200 {
+  border-color: #e5e7eb !important;
+}
+
+/* Ensure all borders are solid black for invoice */
+.invoice-preview-container table,
+.invoice-preview-container th,
+.invoice-preview-container td {
+  border-color: #000000 !important;
+}
+
+/* PDF-specific styles */
+@media print {
+  .invoice-preview-container {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
 }
