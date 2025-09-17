@@ -18,24 +18,24 @@ export function CompanyDetailsForm({
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
+    <div className="flex flex-col">
       {/* Company Logo */}
-      <div className="order-1 lg:order-1">
+      {/* <div className="order-1 lg:order-1">
         <ImageUpload
           label="Company Logo"
           type="logo"
           onImageSelect={(file) => console.log("Logo selected:", file)}
         />
-      </div>
+      </div> */}
 
       {/* Company Signature */}
-      <div className="order-2 lg:order-2">
+      {/* <div className="order-2 lg:order-2">
         <ImageUpload
           label="Company Signature"
           type="signature"
           onImageSelect={(file) => console.log("Signature selected:", file)}
         />
-      </div>
+      </div> */}
 
       {/* Company Details Form */}
       <div className="order-3 lg:order-3 space-y-4">
