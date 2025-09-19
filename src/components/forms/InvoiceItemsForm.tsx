@@ -39,16 +39,75 @@ export function InvoiceItemsForm({
 
   const hsnOptions = getHSNOptions();
 
+  // State to track input string values separately from numeric values
+  const [inputValues, setInputValues] = React.useState<{
+    [key: string]: string;
+  }>({});
+
+  // Helper function to get input key
+  const getInputKey = (index: number, field: string) => `${index}-${field}`;
+
   // Helper function to handle number input changes
   const handleNumberChange = (
     index: number,
     field: keyof InvoiceItem,
     value: string
   ) => {
-    // Remove any leading zeros and convert to number
-    const cleanValue = value.replace(/^0+/, "") || "0";
-    const numericValue = parseFloat(cleanValue) || 0;
-    onItemChange(index, field, numericValue as InvoiceItem[typeof field]);
+    const inputKey = getInputKey(index, field);
+
+    // Update the input string state
+    setInputValues((prev) => ({
+      ...prev,
+      [inputKey]: value,
+    }));
+
+    // Handle empty string
+    if (value === "" || value === ".") {
+      onItemChange(index, field, 0 as InvoiceItem[typeof field]);
+      return;
+    }
+
+    // Allow valid decimal patterns
+    const validDecimalPattern = /^-?\d*\.?\d*$/;
+
+    if (validDecimalPattern.test(value) && value !== "-" && value !== ".") {
+      const numericValue = parseFloat(value);
+      if (!isNaN(numericValue)) {
+        // For fields that should be integers (like qty), parse as integer
+        if (field === "qty") {
+          const intValue = Math.max(0, Math.floor(numericValue));
+          onItemChange(index, field, intValue as InvoiceItem[typeof field]);
+        } else {
+          // For decimal fields, parse as float
+          onItemChange(
+            index,
+            field,
+            Math.max(0, numericValue) as InvoiceItem[typeof field]
+          );
+        }
+      }
+    }
+  };
+
+  // Helper function to get display value for inputs
+  const getInputValue = (
+    index: number,
+    field: keyof InvoiceItem,
+    itemValue: number | string | undefined
+  ): string => {
+    const inputKey = getInputKey(index, field);
+
+    // If we have a tracked input value, use it (preserves typing state)
+    if (inputValues[inputKey] !== undefined) {
+      return inputValues[inputKey];
+    }
+
+    // Otherwise, format the item value
+    if (itemValue === 0 || itemValue === null || itemValue === undefined) {
+      return "";
+    }
+
+    return itemValue.toString();
   };
 
   return (
@@ -113,9 +172,10 @@ export function InvoiceItemsForm({
             <FormInput
               label="Quantity"
               type="number"
-              value={item.qty === 0 ? "" : item.qty.toString()}
+              value={getInputValue(index, "qty", item.qty)}
               onChange={(e) => handleNumberChange(index, "qty", e.target.value)}
               min="1"
+              step="1"
               placeholder="1"
               required
             />
@@ -130,7 +190,7 @@ export function InvoiceItemsForm({
             <FormInput
               label="Rate"
               type="number"
-              value={item.rate === 0 ? "" : item.rate.toString()}
+              value={getInputValue(index, "rate", item.rate)}
               onChange={(e) =>
                 handleNumberChange(index, "rate", e.target.value)
               }
@@ -143,7 +203,7 @@ export function InvoiceItemsForm({
             <FormInput
               label="Discount"
               type="number"
-              value={item.discount === 0 ? "" : item.discount.toString()}
+              value={getInputValue(index, "discount", item.discount)}
               onChange={(e) =>
                 handleNumberChange(index, "discount", e.target.value)
               }
@@ -159,11 +219,7 @@ export function InvoiceItemsForm({
                   : "GST Amount (IGST)"
               }
               type="number"
-              value={
-                !item.gstAmount || item.gstAmount === 0
-                  ? ""
-                  : item.gstAmount.toString()
-              }
+              value={getInputValue(index, "gstAmount", item.gstAmount || 0)}
               onChange={(e) =>
                 handleNumberChange(index, "gstAmount", e.target.value)
               }
