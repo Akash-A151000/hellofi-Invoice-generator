@@ -7,7 +7,7 @@ import { ClientDetailsForm } from "@/components/forms/ClientDetailsForm";
 import { InvoiceDetailsForm } from "@/components/forms/InvoiceDetailsForm";
 import { InvoiceItemsForm } from "@/components/forms/InvoiceItemsForm";
 import { AdditionalInfoForm } from "@/components/forms/AdditionalInfoForm";
-import { InvoiceData, InvoiceItem } from "@/types/invoice";
+import { InvoiceData, InvoiceItem, ExchangeItem } from "@/types/invoice";
 
 interface InvoiceFormContainerProps {
   data: InvoiceData;
@@ -21,6 +21,16 @@ interface InvoiceFormContainerProps {
   ) => void;
   onAddItem: () => void;
   onRemoveItem: (index: number) => void;
+  // Exchange-related props
+  onSaleTypeChange: (type: "direct" | "exchange") => void;
+  onExchangeItemChange: <K extends keyof ExchangeItem>(
+    index: number,
+    field: K,
+    value: ExchangeItem[K]
+  ) => void;
+  onAddExchangeItem: () => void;
+  onRemoveExchangeItem: (index: number) => void;
+  onExchangeValueChange: (value: number) => void;
 }
 
 export function InvoiceFormContainer({
@@ -31,6 +41,11 @@ export function InvoiceFormContainer({
   onItemChange,
   onAddItem,
   onRemoveItem,
+  onSaleTypeChange,
+  onExchangeItemChange,
+  onAddExchangeItem,
+  onRemoveExchangeItem,
+  onExchangeValueChange,
 }: InvoiceFormContainerProps) {
   const templateOptions = [{ value: "default", label: "Default" }];
 
@@ -111,14 +126,23 @@ export function InvoiceFormContainer({
           onToggle={() => onToggleSection("invoiceItems")}
         >
           <InvoiceItemsForm
+            saleType={data.saleType}
             items={data.items}
+            exchangeItems={data.exchangeItems}
+            exchangeValue={data.exchangeValue}
             grossValue={data.grossValue}
             gstCalculation={data.gstCalculation}
             totalAmount={data.totalAmount}
+            amountPaid={data.amountPaid}
             isInsideBangalore={data.billingAddress.isInsideBangalore}
+            onSaleTypeChange={onSaleTypeChange}
             onItemChange={onItemChange}
             onAddItem={onAddItem}
             onRemoveItem={onRemoveItem}
+            onExchangeItemChange={onExchangeItemChange}
+            onAddExchangeItem={onAddExchangeItem}
+            onRemoveExchangeItem={onRemoveExchangeItem}
+            onExchangeValueChange={onExchangeValueChange}
           />
         </Accordion>
 

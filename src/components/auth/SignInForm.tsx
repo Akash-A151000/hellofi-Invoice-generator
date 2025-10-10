@@ -91,7 +91,7 @@ export function SignInForm() {
           Sign in
         </AuthButton>
 
-        <AuthLink href="/auth/signup">Do not have an account? Sign up</AuthLink>
+        {/* <AuthLink href="/auth/signup">Do not have an account? Sign up</AuthLink> */}
       </form>
     </AuthLayout>
   );

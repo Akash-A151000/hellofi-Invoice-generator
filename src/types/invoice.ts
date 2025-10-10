@@ -16,6 +16,13 @@ export interface InvoiceItem {
   gross: number;
 }
 
+// Exchange Item interface with optional serial number
+export interface ExchangeItem {
+  id: string;
+  productName: string;
+  serialNumber?: string; // NEW: Added optional serial number field
+}
+
 export interface CompanyDetails {
   name: string;
   address: string;
@@ -30,8 +37,8 @@ export interface BillingAddress {
   email: string;
   contactNumber: string;
   isInsideBangalore: boolean;
-  gstNumber?: string; // Added GST number field (optional)
-  paidBy?: string; // Added payment method field (optional)
+  gstNumber?: string;
+  paidBy?: string;
 }
 
 export interface InvoiceDetails {
@@ -52,11 +59,15 @@ export interface InvoiceData {
   companyDetails: CompanyDetails;
   billingAddress: BillingAddress;
   invoiceDetails: InvoiceDetails;
+  saleType: "direct" | "exchange";
   items: InvoiceItem[];
+  exchangeItems: ExchangeItem[];
+  exchangeValue: number;
   gstCalculation: GSTCalculation;
   grossValue: number;
   taxAmount: number;
   totalAmount: number;
+  amountPaid: number;
   additionalInfo?: {
     invoiceTerms: string;
     bankDetails: string;
@@ -81,7 +92,6 @@ export interface SelectOption {
   label: string;
 }
 
-// Helper function type for HSN lookup
 export type GetHSNDetails = (hsnCode: string) => {
   code: string;
   gstRate: number;

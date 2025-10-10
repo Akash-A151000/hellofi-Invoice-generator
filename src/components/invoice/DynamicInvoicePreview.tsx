@@ -28,7 +28,6 @@ export function DynamicInvoicePreview({
     return amount.toLocaleString("en-IN", { minimumFractionDigits: 2 });
   };
 
-  // Helper function to format text with bullet points
   const formatTextWithBullets = (text: string) => {
     if (!text) return null;
 
@@ -39,17 +38,16 @@ export function DynamicInvoicePreview({
     ));
   };
 
-  // Default values as fallback
   const defaultInvoiceTerms = `• GST is calculated on the marginal value.
-• Device is sold with Brand Warranty (Please visit Brand Service Centre incase of any issues).
-• Warranty will be void in case of Liquid or Physical Damage.
-• We accept BuyBack costs.
-• Product taken out of our premises by the buyer in person or buyers representative shall not be taken back without any further internal issue assuming it has been physically checked by the said person in our office premises itself.`;
+- Device is sold with Brand Warranty (Please visit Brand Service Centre incase of any issues).
+- Warranty will be void in case of Liquid or Physical Damage.
+- We accept BuyBack costs.
+- Product taken out of our premises by the buyer in person or buyers representative shall not be taken back without any further internal issue assuming it has been physically checked by the said person in our office premises itself.`;
 
   const defaultBankDetails = `• Bank: ICICI Bank
-• Account: 100805003848
-• IFSC: ICIC0001008
-• Branch: BANGALORE, KORAMANGALA`;
+- Account: 100805003848
+- IFSC: ICIC0001008
+- Branch: BANGALORE, KORAMANGALA`;
 
   return (
     <div
@@ -61,13 +59,10 @@ export function DynamicInvoicePreview({
       </div>
 
       <div className="flex flex-row items-center ">
-        {/* Main Invoice Container with Border */}
         <div className="border border-black w-full flex flex-col">
           {/* Header Section */}
           <div className="flex border-b border-black">
-            {/* Left side - Company Logo and Details */}
             <div className="w-1/2 border-r border-black flex flex-col">
-              {/* HelloFi Logo Section - Same height as Invoice Details */}
               <div className="h-[30mm] flex items-center justify-center p-4">
                 <Image
                   src="/official/Company.PNG"
@@ -78,7 +73,6 @@ export function DynamicInvoicePreview({
                 />
               </div>
 
-              {/* Company Details Box - Same height as Billing Address */}
               <div className="border-t border-black p-3 h-[48mm] overflow-hidden">
                 <div
                   style={{ fontSize: "15px", fontWeight: "bold" }}
@@ -110,9 +104,7 @@ export function DynamicInvoicePreview({
               </div>
             </div>
 
-            {/* Right side - Tax Invoice and Billing */}
             <div className="w-1/2 flex flex-col">
-              {/* Invoice Details Section - Same height as Logo */}
               <div className="h-[30mm] flex flex-col justify-center p-4">
                 <div style={{ fontSize: "15px" }} className="space-y-2">
                   <div>
@@ -130,7 +122,6 @@ export function DynamicInvoicePreview({
                 </div>
               </div>
 
-              {/* Billing Address Box - Same height as Company Details */}
               <div className="border-t border-black p-3 h-[48mm] overflow-hidden">
                 <div
                   style={{ fontSize: "15px", fontWeight: "bold" }}
@@ -155,7 +146,6 @@ export function DynamicInvoicePreview({
                     <span style={{ fontWeight: "bold" }}>Contact Number:</span>{" "}
                     {data.billingAddress.contactNumber || "Contact Number"}
                   </div>
-                  {/* Show GST Number if provided */}
                   {data.billingAddress.gstNumber && (
                     <div>
                       <span style={{ fontWeight: "bold" }}>GSTIN:</span>{" "}
@@ -173,12 +163,10 @@ export function DynamicInvoicePreview({
             style={{ fontSize: "12px" }}
           >
             <thead>
-              {/* First Header Row */}
               <tr>
                 <th
                   style={{
                     borderRight: "1px solid black",
-                    // border: "1px solid black",
                     padding: "4px",
                     textAlign: "center",
                   }}
@@ -188,7 +176,6 @@ export function DynamicInvoicePreview({
                 </th>
                 <th
                   style={{
-                    // border: "1px solid black",
                     borderRight: "1px solid black",
                     padding: "4px",
                     textAlign: "center",
@@ -199,7 +186,6 @@ export function DynamicInvoicePreview({
                 </th>
                 <th
                   style={{
-                    // border: "1px solid black",
                     borderRight: "1px solid black",
                     padding: "4px",
                     textAlign: "center",
@@ -210,7 +196,6 @@ export function DynamicInvoicePreview({
                 </th>
                 <th
                   style={{
-                    // border: "1px solid black",
                     borderRight: "1px solid black",
                     padding: "4px",
                     textAlign: "center",
@@ -221,7 +206,6 @@ export function DynamicInvoicePreview({
                 </th>
                 <th
                   style={{
-                    // border: "1px solid black",
                     borderRight: "1px solid black",
                     padding: "4px",
                     textAlign: "center",
@@ -232,7 +216,6 @@ export function DynamicInvoicePreview({
                 </th>
                 <th
                   style={{
-                    // border: "1px solid black",
                     borderRight: "1px solid black",
                     padding: "4px",
                     textAlign: "center",
@@ -243,7 +226,6 @@ export function DynamicInvoicePreview({
                 </th>
                 <th
                   style={{
-                    // border: "1px solid black",
                     borderRight: "1px solid black",
                     padding: "4px",
                     textAlign: "center",
@@ -254,7 +236,6 @@ export function DynamicInvoicePreview({
                 </th>
                 <th
                   style={{
-                    // border: "1px solid black",
                     borderRight: "1px solid black",
                     padding: "4px",
                     textAlign: "center",
@@ -265,7 +246,6 @@ export function DynamicInvoicePreview({
                 </th>
                 <th
                   style={{
-                    // border: "1px solid black",
                     borderRight: "1px solid black",
                     padding: "4px",
                     textAlign: "center",
@@ -279,7 +259,6 @@ export function DynamicInvoicePreview({
                   <>
                     <th
                       style={{
-                        // border: "1px solid black",
                         borderRight: "1px solid black",
                         padding: "4px",
                         textAlign: "center",
@@ -290,8 +269,6 @@ export function DynamicInvoicePreview({
                     </th>
                     <th
                       style={{
-                        // border: "1px solid black",
-                        // borderRight: "1px solid black",
                         padding: "4px",
                         textAlign: "center",
                       }}
@@ -303,8 +280,6 @@ export function DynamicInvoicePreview({
                 ) : (
                   <th
                     style={{
-                      // border: "1px solid black",
-
                       padding: "4px",
                       textAlign: "center",
                     }}
@@ -314,7 +289,6 @@ export function DynamicInvoicePreview({
                   </th>
                 )}
               </tr>
-              {/* Second Header Row */}
               <tr>
                 {data.billingAddress.isInsideBangalore ? (
                   <>
@@ -347,7 +321,6 @@ export function DynamicInvoicePreview({
                     </th>
                     <th
                       style={{
-                        // border: "1px solid black",
                         borderTop: "1px solid black",
                         padding: "4px",
                         textAlign: "center",
@@ -361,7 +334,6 @@ export function DynamicInvoicePreview({
                     <th
                       style={{
                         border: "1px solid black",
-                        // borderRight: "",
                         padding: "4px",
                         textAlign: "center",
                       }}
@@ -370,9 +342,7 @@ export function DynamicInvoicePreview({
                     </th>
                     <th
                       style={{
-                        // border: "1px solid black",
                         borderTop: "1px solid black",
-                        // borderRight: "",
                         padding: "4px",
                         textAlign: "center",
                       }}
@@ -384,8 +354,9 @@ export function DynamicInvoicePreview({
               </tr>
             </thead>
             <tbody>
+              {/* Regular Items with Exchange Items grouped below */}
+              {/* Regular Items */}
               {data.items.map((item, index) => {
-                // Use the GST amount from the item directly (margin-based calculation)
                 const gstAmount = item.gstAmount || 0;
                 const cgstAmount = data.billingAddress.isInsideBangalore
                   ? gstAmount / 2
@@ -397,70 +368,138 @@ export function DynamicInvoicePreview({
                   ? gstAmount
                   : 0;
 
-                return (
-                  <tr key={item.id}>
-                    <td className="border border-l-0 p-1 text-center">
-                      {index + 1}
-                    </td>
-                    <td className="border border-black p-1 text-left">
-                      <div style={{ fontWeight: "bold", fontSize: "12px" }}>
-                        {item.product || "Product Name"}
-                      </div>
-                      <div style={{ fontSize: "11px" }}>
-                        S/N:{" "}
-                        <span style={{ fontWeight: "bold" }}>
-                          {item.serialNumber || "N/A"}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="border border-black p-1 text-center">
-                      {item.hsnSac ? item.hsnSac.substring(0, 4) : ""}
-                    </td>
-                    <td className="border border-black p-1 text-center">
-                      {item.qty}
-                    </td>
-                    <td className="border border-black p-1 text-center">
-                      {item.uom}
-                    </td>
-                    <td className="border border-black p-1 text-center">
-                      {formatCurrency(item.rate)}
-                    </td>
-                    <td className="border border-black p-1 text-center">
-                      {formatCurrency(item.total)}
-                    </td>
-                    <td className="border border-black p-1 text-center">
-                      {formatCurrency(item.discount)}
-                    </td>
-                    <td className="border border-black p-1 text-center">
-                      {formatCurrency(item.gross)}
-                    </td>
+                // Check if this is the last item and there are exchange items
+                const isLastItem = index === data.items.length - 1;
+                const hasExchangeItems =
+                  data.saleType === "exchange" &&
+                  data.exchangeItems &&
+                  data.exchangeItems.length > 0;
+                const totalRowsForThisItem =
+                  isLastItem && hasExchangeItems
+                    ? 1 + data.exchangeItems.length
+                    : 1;
 
-                    {data.billingAddress.isInsideBangalore ? (
-                      <>
-                        <td className="border border-black p-1 text-center">
-                          9%
-                        </td>
-                        <td className="border border-black p-1 text-center">
-                          {formatCurrency(cgstAmount)}
-                        </td>
-                        <td className="border border-black p-1 text-center">
-                          9%
-                        </td>
-                        <td className="border border-r-0 p-1 text-center">
-                          {formatCurrency(sgstAmount)}
-                        </td>
-                      </>
-                    ) : (
-                      <>
-                        <td className="border border-black p-1 text-center">
-                          18%
-                        </td>
-                        <td className="border border-r-0 p-1 text-center">
-                          {formatCurrency(igstAmount)}
-                        </td>
-                      </>
-                    )}
-                  </tr>
+                return (
+                  <React.Fragment key={item.id}>
+                    {/* Main Product Row */}
+                    <tr>
+                      <td
+                        className="border border-l-0 p-1 text-center"
+                        rowSpan={totalRowsForThisItem}
+                      >
+                        {index + 1}
+                      </td>
+                      <td className="border border-black p-1 text-left">
+                        <div style={{ fontWeight: "bold", fontSize: "12px" }}>
+                          {item.product || "Product Name"}
+                        </div>
+                        <div style={{ fontSize: "11px" }}>
+                          S/N:{" "}
+                          <span style={{ fontWeight: "bold" }}>
+                            {item.serialNumber || "N/A"}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="border border-black p-1 text-center">
+                        {item.hsnSac ? item.hsnSac.substring(0, 4) : ""}
+                      </td>
+                      <td className="border border-black p-1 text-center">
+                        {item.qty}
+                      </td>
+                      <td className="border border-black p-1 text-center">
+                        {item.uom}
+                      </td>
+                      <td className="border border-black p-1 text-center">
+                        {formatCurrency(item.rate)}
+                      </td>
+                      <td className="border border-black p-1 text-center">
+                        {formatCurrency(item.total)}
+                      </td>
+                      <td className="border border-black p-1 text-center">
+                        {formatCurrency(item.discount)}
+                      </td>
+                      <td className="border border-black p-1 text-center">
+                        {formatCurrency(item.gross)}
+                      </td>
+
+                      {data.billingAddress.isInsideBangalore ? (
+                        <>
+                          <td className="border border-black p-1 text-center">
+                            9%
+                          </td>
+                          <td className="border border-black p-1 text-center">
+                            {formatCurrency(cgstAmount)}
+                          </td>
+                          <td className="border border-black p-1 text-center">
+                            9%
+                          </td>
+                          <td className="border border-r-0 p-1 text-center">
+                            {formatCurrency(sgstAmount)}
+                          </td>
+                        </>
+                      ) : (
+                        <>
+                          <td className="border border-black p-1 text-center">
+                            18%
+                          </td>
+                          <td className="border border-r-0 p-1 text-center">
+                            {formatCurrency(igstAmount)}
+                          </td>
+                        </>
+                      )}
+                    </tr>
+
+                    {/* Exchange Item Rows - Show ALL exchange items only after the LAST product */}
+                    {isLastItem &&
+                      hasExchangeItems &&
+                      data.exchangeItems.map((exchangeItem, exchIdx) => (
+                        <tr
+                          key={`exchange-${exchIdx}`}
+                          className="bg-orange-50"
+                        >
+                          <td className="border-l-0 border-b border-black p-1 text-left">
+                            <div style={{ fontSize: "12px" }}>
+                              Exchange with{" "}
+                              <span style={{ fontWeight: "600" }}>
+                                {exchangeItem.productName || "Exchange Item"}
+                              </span>
+                            </div>
+                            {exchangeItem.serialNumber && (
+                              <div
+                                style={{
+                                  fontSize: "11px",
+                                }}
+                              >
+                                S/N:{" "}
+                                <span style={{ fontWeight: "bold" }}>
+                                  {exchangeItem.serialNumber}
+                                </span>
+                              </div>
+                            )}
+                          </td>
+                          <td className="border-b border-black p-1 text-center"></td>
+                          <td className="border-b border-black p-1 text-center"></td>
+                          <td className="border-b border-black p-1 text-center"></td>
+                          <td className="border-b border-black p-1 text-center"></td>
+                          <td className="border-b border-black p-1 text-center"></td>
+                          <td className="border-b border-black p-1 text-center"></td>
+                          <td className="border-b border-black p-1 text-center"></td>
+                          {data.billingAddress.isInsideBangalore ? (
+                            <>
+                              <td className="border-b border-black p-1 text-center"></td>
+                              <td className="border-b border-black p-1 text-center"></td>
+                              <td className="border-b border-black p-1 text-center"></td>
+                              <td className="border-b border-r-0 p-1 text-center"></td>
+                            </>
+                          ) : (
+                            <>
+                              <td className="border-b border-black p-1 text-center"></td>
+                              <td className="border-b border-r-0 p-1 text-center"></td>
+                            </>
+                          )}
+                        </tr>
+                      ))}
+                  </React.Fragment>
                 );
               })}
 
@@ -523,7 +562,6 @@ export function DynamicInvoicePreview({
 
           {/* Footer Section */}
           <div className="flex flex-grow">
-            {/* Left side - Terms and Bank Details */}
             <div className="w-1/2 border-r border-black p-2">
               <div className="mb-4">
                 <div
@@ -553,7 +591,6 @@ export function DynamicInvoicePreview({
                 </div>
               </div>
 
-              {/* Additional Notes - Only show if there are any */}
               {additionalInfo?.additionalNotes && (
                 <div className="mb-4">
                   <div
@@ -576,8 +613,8 @@ export function DynamicInvoicePreview({
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
-                    color: "#2563eb !important",
-                    textDecoration: "underline !important",
+                    color: "#2563eb",
+                    textDecoration: "underline",
                   }}
                 >
                   https://hellofi.in/return-refund-policy
@@ -585,7 +622,6 @@ export function DynamicInvoicePreview({
               </div>
             </div>
 
-            {/* Right side - Totals */}
             <div className="w-1/2 p-2 flex flex-col justify-between">
               <div style={{ fontSize: "14px" }} className="space-y-2">
                 <div className="flex justify-between">
@@ -603,6 +639,28 @@ export function DynamicInvoicePreview({
                   <span>Total</span>
                   <span>{formatCurrency(data.totalAmount)}</span>
                 </div>
+
+                {data.saleType === "exchange" && (
+                  <>
+                    <div
+                      className="flex justify-between"
+                      style={{ color: "#d97706" }}
+                    >
+                      <span style={{ fontWeight: "bold" }}>Exchange Value</span>
+                      <span style={{ fontWeight: "bold" }}>
+                        - {formatCurrency(data.exchangeValue)}
+                      </span>
+                    </div>
+                    <div
+                      className="flex justify-between border-t pt-2"
+                      style={{ fontWeight: "bold", fontSize: "16px" }}
+                    >
+                      <span>Amount Paid</span>
+                      <span>{formatCurrency(data.amountPaid)}</span>
+                    </div>
+                  </>
+                )}
+
                 <div className="flex justify-between mt-3">
                   <span>
                     Paid by {data.billingAddress.paidBy || "Bank Transfer"}
@@ -631,7 +689,6 @@ export function DynamicInvoicePreview({
         </div>
       </div>
 
-      {/* Computer Generated Disclaimer - Fixed at the bottom */}
       <div className="mt-auto">
         <div
           style={{ fontSize: "10px", fontStyle: "italic" }}
