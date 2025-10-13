@@ -153,8 +153,16 @@ export function InvoiceCreationForm() {
     const newItems = [...invoiceData.items];
     newItems[index] = { ...newItems[index], [field]: value };
     const item = newItems[index];
+
+    // CORRECT CALCULATION:
+    // Step 1: Total = Qty × Rate
     item.total = item.qty * item.rate;
-    item.gross = item.total - item.discount - (item.gstAmount || 0);
+
+    // Step 2: Gross = Total - Discount (DO NOT subtract GST here!)
+    item.gross = item.total - item.discount;
+
+    // GST is added separately at invoice level, not subtracted from gross
+
     updateInvoiceCalculations(
       newItems,
       invoiceData.billingAddress.isInsideBangalore
@@ -333,24 +341,20 @@ export function InvoiceCreationForm() {
             font-size: 11px !important;
           }
           
-          /* Default borders for all cells */
           .invoice-preview-container th,
           .invoice-preview-container td {
             border: 1px solid black !important;
           }
           
-          /* Remove left border for first column (S.NO) */
           .invoice-preview-container td.border-l-0 {
             border-left: none !important;
           }
           
-          /* Remove right border for last column */
           .invoice-preview-container td.border-r-0,
           .invoice-preview-container th.border-r-0 {
             border-right: none !important;
           }
           
-          /* Exchange item rows - only bottom border, no vertical borders */
           .invoice-preview-container tr.bg-orange-50 td {
             border-left: none !important;
             border-right: none !important;
@@ -358,17 +362,14 @@ export function InvoiceCreationForm() {
             border-bottom: 1px solid black !important;
           }
           
-          /* First column in exchange rows should have no left border */
           .invoice-preview-container tr.bg-orange-50 td:first-child {
             border-left: none !important;
           }
           
-          /* Last column in exchange rows should have no right border */
           .invoice-preview-container tr.bg-orange-50 td:last-child {
             border-right: none !important;
           }
           
-          /* Orange background for exchange rows */
           .invoice-preview-container tr.bg-orange-50 {
             background-color: #fff7ed !important;
           }
